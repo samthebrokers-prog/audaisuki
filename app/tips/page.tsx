@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', url: 'https://audaisuki.com/tips', siteName: 'AU大好き', title: 'ワーホリ豆知識 | AU大好き', locale: 'ja_AU' },
 };
 
-// The tip changes every day at midnight Perth time.
+// The tip changes every day at midnight Sydney time.
 export const revalidate = 1800;
 
 function jaDay(d: Date) {
-  return new Intl.DateTimeFormat('ja-JP', { timeZone: 'Australia/Perth', month: 'numeric', day: 'numeric', weekday: 'short' }).format(d);
+  return new Intl.DateTimeFormat('ja-JP', { timeZone: 'Australia/Sydney', month: 'numeric', day: 'numeric', weekday: 'short' }).format(d);
 }
 
 export default function TipsPage() {

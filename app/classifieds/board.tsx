@@ -35,7 +35,7 @@ type Post = { id: string; category: string; region: string; title: string; body:
 
 const catOf = (id: string) => CATEGORIES.find((c) => c.id === id);
 const regionOf = (id: string) => REGIONS.find(([r]) => r === id)?.[1] || id;
-const when = (iso: string) => new Intl.DateTimeFormat('ja-JP', { month: 'numeric', day: 'numeric' }).format(new Date(iso));
+const when = (iso: string) => new Intl.DateTimeFormat('ja-JP', { timeZone: 'Australia/Sydney', month: 'numeric', day: 'numeric' }).format(new Date(iso));
 
 export default function Board() {
   const [posts, setPosts] = useState<Post[] | null>(null);

@@ -1,5 +1,5 @@
 // 今日のオージー英語 / Aussie English phrase of the day.
-// One phrase a day, rotating by the Perth calendar date. No AI or running cost.
+// One phrase a day, rotating by the Sydney calendar date. No AI or running cost.
 // To add more, append to the list — the rotation adjusts by itself.
 
 export type Phrase = {
@@ -65,13 +65,13 @@ export const phrases: Phrase[] = [
 
 const DAY_MS = 86_400_000;
 
-/** Day number in Perth time (UTC+8), so the phrase changes at midnight in WA. */
-function perthDayNumber(date: Date): number {
-  return Math.floor((date.getTime() + 8 * 3_600_000) / DAY_MS);
+/** Day number in Australian eastern time (Sydney), so the phrase changes at midnight in Sydney. */
+function sydneyDayNumber(date: Date): number {
+  return Math.floor(Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(date)) / DAY_MS);
 }
 
 export function phraseForDate(date = new Date()): Phrase {
-  return phrases[perthDayNumber(date) % phrases.length];
+  return phrases[sydneyDayNumber(date) % phrases.length];
 }
 
 /** Today's phrase first, then the previous days (for the Learn English page). */

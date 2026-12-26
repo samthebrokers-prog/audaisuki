@@ -1,5 +1,5 @@
 // 今日のワーホリ豆知識 / Working holiday tip of the day.
-// One tip a day, rotating by the Perth calendar date. No AI or running cost.
+// One tip a day, rotating by the Sydney calendar date. No AI or running cost.
 // Keep tips general and point to the official page, because rules change.
 // To add more, append to the list — the rotation adjusts by itself.
 
@@ -50,13 +50,13 @@ export const tips: Tip[] = [
 
 const DAY_MS = 86_400_000;
 
-/** Day number in Perth time (UTC+8), so the tip changes at midnight in WA. */
-function perthDayNumber(date: Date): number {
-  return Math.floor((date.getTime() + 8 * 3_600_000) / DAY_MS);
+/** Day number in Australian eastern time (Sydney), so the tip changes at midnight in Sydney. */
+function sydneyDayNumber(date: Date): number {
+  return Math.floor(Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(date)) / DAY_MS);
 }
 
 export function tipForDate(date = new Date()): Tip {
-  return tips[perthDayNumber(date) % tips.length];
+  return tips[sydneyDayNumber(date) % tips.length];
 }
 
 /** Today's tip first, then the previous days. */

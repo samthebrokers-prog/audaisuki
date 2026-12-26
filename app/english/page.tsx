@@ -27,7 +27,7 @@ async function getEasyNews(): Promise<NewsItem[]> {
 }
 
 function jaDay(d: Date) {
-  return new Intl.DateTimeFormat('ja-JP', { timeZone: 'Australia/Perth', month: 'numeric', day: 'numeric', weekday: 'short' }).format(d);
+  return new Intl.DateTimeFormat('ja-JP', { timeZone: 'Australia/Sydney', month: 'numeric', day: 'numeric', weekday: 'short' }).format(d);
 }
 
 export default async function EnglishPage() {
