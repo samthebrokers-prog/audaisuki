@@ -3,6 +3,7 @@ import Script from 'next/script';
 import './globals.css';
 import './home-theme.css';
 import './inner-theme.css';
+import NewYearBanner from './new-year-banner';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://audaisuki.com'),
@@ -34,5 +35,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#171b20' };
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="ja"><body>{children}<Script src="/_vercel/insights/script.js" strategy="afterInteractive" /></body></html>;
+  return <html lang="ja"><body><NewYearBanner />{children}<Script src="/_vercel/insights/script.js" strategy="afterInteractive" /></body></html>;
 }
